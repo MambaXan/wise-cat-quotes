@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wise Cat</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Random advice</h1>
+        <p id="quote">Tap the button below...</p>
+        <button onclick="fetchQuote()">Gain wisdom</button>
+        <hr>
+        <h3>Story (last 10):</h3>
+        <ul id="history" style="text-align: left;"></ul>
+    </div>
+
+    <script>
+        async function fetchQuote() {
+            const res = await fetch('http://127.0.0.1:8000/get-quote');
+            const data = await res.json();
+            document.getElementById('quote').innerText = data.quote;
+            updateHistory();
+        }
+
+        async function updateHistory() {
+            const res = await fetch('http://127.0.0.1:8000/history');
+            const data = await res.json();
+            const list = document.getElementById('history');
+            list.innerHTML = data.map(q => `<li>${q}</li>`).join('');
+        }
+        updateHistory();
+    </script>
+</body>
+</html>
